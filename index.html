@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title> ngố vừa ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #08000d;
+    overflow: hidden;
+    height: 100vh;
+}
+
+#heart {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+}
+
+.word {
+    position: absolute;
+    color: #ff477e;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+    text-shadow: 0 0 8px #ff1744;
+    transition:
+      left 5s cubic-bezier(.25,.7,.3,1),
+      top 5s cubic-bezier(.25,.7,.3,1);
+}
+</style>
+</head>
+
+<body>
+<div id="heart"></div>
+
+<script>
+const container = document.getElementById("heart");
+const count = 65;
+const words = [];
+
+const w = window.innerWidth;
+const h = window.innerHeight;
+const scale = Math.min(w / 38, h / 34);
+
+for (let i = 0; i < count; i++) {
+    const word = document.createElement("span");
+    word.className = "word";
+    word.textContent = " vợ iu vui lên nhá ";
+
+    word.style.left = Math.random() * w + "px";
+    word.style.top = Math.random() * h + "px";
+
+    container.appendChild(word);
+    words.push(word);
+}
+
+function moveToHeart() {
+    words.forEach((word, i) => {
+        const t = (i / count) * Math.PI * 2;
+
+        const x = 16 * Math.pow(Math.sin(t), 3);
+        const y = 13 * Math.cos(t)
+          - 5 * Math.cos(2*t)
+          - 2 * Math.cos(3*t)
+          - Math.cos(4*t);
+
+        word.style.transitionDelay = (i * 12) + "ms";
+
+        word.style.left =
+          (w/2 + x*scale - 30) + "px";
+
+        word.style.top =
+          (h/2 - y*scale - 8) + "px";
+    });
+}
+
+setTimeout(moveToHeart, 400);
+
+// Trái tim đập sau khi chữ hội tụ
+setTimeout(() => {
+    words.forEach(word => {
+        word.style.transitionDelay = "0ms";
+    });
+
+    setInterval(() => {
+        const beat = 1 + 0.035 * Math.sin(Date.now()/220);
+
+        words.forEach((word, i) => {
+            const t = (i/count)*Math.PI*2;
+            const x = 16*Math.pow(Math.sin(t),3);
+            const y = 13*Math.cos(t)
+              - 5*Math.cos(2*t)
+              - 2*Math.cos(3*t)
+              - Math.cos(4*t);
+
+            word.style.left =
+              (w/2+x*scale*beat-30)+"px";
+
+            word.style.top =
+              (h/2-y*scale*beat-8)+"px";
+        });
+    }, 100);
+}, 6500);
+</script>
+</body>
+</html>
